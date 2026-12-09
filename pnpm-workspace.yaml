@@ -1,6 +1,4 @@
 minimumReleaseAge: 12960 # 9 days in minutes
-minimumReleaseAgeExclude:
-    - cross-spawn@7.1.2
 blockExoticSubdeps: true
 allowBuilds:
     esbuild: true
