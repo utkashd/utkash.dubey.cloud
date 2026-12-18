@@ -1,0 +1,52 @@
+name: CI
+
+on:
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: 26
+                  package-manager-cache: false
+            - uses: pnpm/action-setup@v6
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm run check
+            - run: pnpm run lint
+            - run: pnpm exec tsc --noEmit
+            - run: pnpm run build
+
+    auto-merge:
+        needs: verify
+        if: >-
+            github.actor == 'dependabot[bot]' &&
+            github.event.pull_request.user.login == 'dependabot[bot]' &&
+            github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        steps:
+            - uses: dependabot/fetch-metadata@d7267f607e9d3fb96fc2fbe83e0af444713e90b7
+              id: metadata
+              with:
+                  github-token: ${{ secrets.GITHUB_TOKEN }}
+            - name: Auto-merge patch and minor updates
+              if: >-
+                  steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
+                  (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+                  steps.metadata.outputs.update-type == 'version-update:semver-minor')
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  PR_URL: ${{ github.event.pull_request.html_url }}
+                  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+              run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"

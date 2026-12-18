@@ -2,8 +2,9 @@
     "include": [
         "**/*.ts",
         "**/*.tsx",
-        "config/eslint.config.js",
-        "config/prettier.config.js"
+        ".config/vite.config.ts",
+        ".config/eslint.config.js",
+        ".config/prettier.config.js"
     ],
 
     "compilerOptions": {

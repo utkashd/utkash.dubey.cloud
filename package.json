@@ -2,17 +2,20 @@
     "name": "utkash.dubey.cloud",
     "private": true,
     "packageManager": "pnpm@12.15.0",
+    "engines": {
+        "node": "26.x"
+    },
     "type": "module",
     "imports": {
         "#/*": "./src/*"
     },
     "scripts": {
-        "dev": "vite dev --config config/vite.config.ts --port 3000",
-        "build": "vite build --config config/vite.config.ts",
-        "preview": "vite preview --config config/vite.config.ts",
-        "lint": "eslint --config config/eslint.config.js",
-        "format": "prettier --config config/prettier.config.js --ignore-path .gitignore --ignore-path config/.prettierignore --write . && eslint --config config/eslint.config.js --fix",
-        "check": "prettier --config config/prettier.config.js --ignore-path .gitignore --ignore-path config/.prettierignore --check ."
+        "dev": "vite dev --config .config/vite.config.ts --port 3000",
+        "build": "vite build --config .config/vite.config.ts",
+        "preview": "vite preview --config .config/vite.config.ts",
+        "lint": "eslint --config .config/eslint.config.js",
+        "format": "prettier --config .config/prettier.config.js --ignore-path .gitignore --ignore-path .config/.prettierignore --write . && eslint --config .config/eslint.config.js --fix",
+        "check": "prettier --config .config/prettier.config.js --ignore-path .gitignore --ignore-path .config/.prettierignore --check ."
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.5",
@@ -28,13 +31,13 @@
         "@tanstack/devtools-vite": "0.8.5",
         "@tanstack/eslint-config": "0.4.0",
         "@tanstack/router-cli": "^1.168.2",
-        "@types/node": "^22.20.7",
+        "@types/node": "^26.6.11",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.3.1",
         "eslint": "^10.16.0",
         "prettier": "^3.10.2",
         "typescript": "^6.0.3",
-        "vite": "^8.4.1"
+        "vite": "^8.4.2"
     }
 }
