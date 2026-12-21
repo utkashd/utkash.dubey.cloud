@@ -10,3 +10,13 @@ updates:
       groups:
           routine:
               update-types: [minor, patch]
+
+    - package-ecosystem: github-actions
+      directory: "/"
+      schedule:
+          interval: weekly
+      cooldown:
+          default-days: 9
+      groups:
+          routine-actions:
+              update-types: [minor, patch]
